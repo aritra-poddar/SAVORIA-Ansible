@@ -1,0 +1,88 @@
+---
+- name: "Install Apache and PHP packages"
+  ansible.builtin.yum:
+    name: "{{ web_packages }}"
+    state: present
+  tags: [webserver, packages]
+  notify: restart_apache
+
+- name: "Create web root directory"
+  ansible.builtin.file:
+    path: "{{ web_root }}"
+    state: directory
+    owner: "{{ web_user }}"
+    group: "{{ web_group }}"
+    mode: "0755"
+  tags: [webserver, deploy]
+
+- name: "Create css directory in web root"
+  ansible.builtin.file:
+    path: "{{ web_root }}/css"
+    state: directory
+    owner: "{{ web_user }}"
+    group: "{{ web_group }}"
+    mode: "0755"
+  tags: [webserver, deploy]
+
+- name: "Create js directory in web root"
+  ansible.builtin.file:
+    path: "{{ web_root }}/js"
+    state: directory
+    owner: "{{ web_user }}"
+    group: "{{ web_group }}"
+    mode: "0755"
+  tags: [webserver, deploy]
+
+- name: "Copy website HTML file"
+  ansible.builtin.copy:
+    src: index.html
+    dest: "{{ web_root }}/index.html"
+    owner: "{{ web_user }}"
+    group: "{{ web_group }}"
+    mode: "0644"
+  tags: [webserver, deploy]
+  notify: restart_apache
+
+- name: "Copy website CSS file"
+  ansible.builtin.copy:
+    src: css/style.css
+    dest: "{{ web_root }}/css/style.css"
+    owner: "{{ web_user }}"
+    group: "{{ web_group }}"
+    mode: "0644"
+  tags: [webserver, deploy]
+  notify: restart_apache
+
+- name: "Copy website JS file"
+  ansible.builtin.copy:
+    src: js/app.js
+    dest: "{{ web_root }}/js/app.js"
+    owner: "{{ web_user }}"
+    group: "{{ web_group }}"
+    mode: "0644"
+  tags: [webserver, deploy]
+  notify: restart_apache
+
+- name: "Deploy Apache VirtualHost template"
+  ansible.builtin.template:
+    src: savoria.conf.j2
+    dest: "{{ web_conf_dir }}/savoria.conf"
+    owner: root
+    group: root
+    mode: "0644"
+  tags: [webserver, config]
+  notify: restart_apache
+
+- name: "Remove default Apache welcome page"
+  ansible.builtin.file:
+    path: /etc/httpd/conf.d/welcome.conf
+    state: absent
+  tags: [webserver, config]
+  notify: restart_apache
+
+- name: "Enable and start Apache service"
+  ansible.builtin.service:
+    name: httpd
+    state: started
+    enabled: true
+  tags: [webserver, service]

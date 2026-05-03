@@ -1,0 +1,32 @@
+app_name: "savoria"
+app_domain: "savoria.example.com"
+app_version: "1.0.0"
+
+system_users:
+  - name: webadmin
+    groups: ["wheel", "apache"]
+    shell: /bin/bash
+    comment: "Web Administrator"
+  - name: dbadmin
+    groups: ["wheel"]
+    shell: /bin/bash
+    comment: "Database Administrator"
+  - name: deployuser
+    groups: ["apache"]
+    shell: /bin/bash
+    comment: "Deployment User"
+
+common_packages:
+  - vim
+  - curl
+  - wget
+  - git
+  - unzip
+  - net-tools
+  - htop
+  - python3
+  - python3-pip
+
+server_timezone: "Asia/Kolkata"
+log_dir: "/var/log/savoria"
+allowed_ssh_port: 22

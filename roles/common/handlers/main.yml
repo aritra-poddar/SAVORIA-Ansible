@@ -1,0 +1,6 @@
+---
+- name: restart_network
+  ansible.builtin.service:
+    name: NetworkManager
+    state: restarted
+  listen: restart_network

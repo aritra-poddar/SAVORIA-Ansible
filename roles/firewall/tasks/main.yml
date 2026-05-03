@@ -1,0 +1,64 @@
+---
+- name: "Ensure firewalld is installed"
+  ansible.builtin.yum:
+    name: firewalld
+    state: present
+  tags: [firewall]
+
+- name: "Enable and start firewalld"
+  ansible.builtin.service:
+    name: firewalld
+    state: started
+    enabled: true
+  tags: [firewall]
+
+- name: "Allow SSH through firewall"
+  ansible.posix.firewalld:
+    service: ssh
+    permanent: true
+    state: enabled
+    immediate: true
+  tags: [firewall, ssh]
+
+- name: "Allow HTTP port 80"
+  ansible.posix.firewalld:
+    port: "{{ http_port }}/tcp"
+    permanent: true
+    state: enabled
+    immediate: true
+  when: "'webservers' in group_names"
+  tags: [firewall, web]
+
+- name: "Allow HTTPS port 443"
+  ansible.posix.firewalld:
+    port: "{{ https_port }}/tcp"
+    permanent: true
+    state: enabled
+    immediate: true
+  when: "'webservers' in group_names"
+  tags: [firewall, web]
+
+- name: "Allow MySQL port 3306 from web servers only"
+  ansible.posix.firewalld:
+    rich_rule: >
+      rule family="ipv4"
+      source address="{{ hostvars[item]['ansible_host'] }}"
+      port port="{{ db_port }}" protocol="tcp"
+      accept
+    permanent: true
+    state: enabled
+    immediate: true
+  loop: "{{ groups['webservers'] }}"
+  when: "'dbservers' in group_names"
+  tags: [firewall, database]
+
+- name: "List active firewall rules"
+  ansible.builtin.command: firewall-cmd --list-all
+  register: firewall_rules
+  changed_when: false
+  tags: [firewall, verify]
+
+- name: "Display firewall rules"
+  ansible.builtin.debug:
+    var: firewall_rules.stdout_lines
+  tags: [firewall, verify]

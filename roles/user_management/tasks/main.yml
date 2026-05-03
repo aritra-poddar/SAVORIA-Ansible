@@ -1,0 +1,32 @@
+---
+- name: "Create system users"
+  ansible.builtin.user:
+    name:        "{{ item.name }}"
+    groups:      "{{ item.groups }}"
+    shell:       "{{ item.shell }}"
+    comment:     "{{ item.comment }}"
+    state:       present
+    create_home: true
+  loop: "{{ system_users }}"
+  tags: [users]
+
+- name: "Grant webadmin sudo for Apache"
+  ansible.builtin.copy:
+    dest: /etc/sudoers.d/webadmin
+    content: |
+      webadmin ALL=(ALL) NOPASSWD: /bin/systemctl restart httpd
+      webadmin ALL=(ALL) NOPASSWD: /bin/systemctl reload httpd
+      webadmin ALL=(ALL) NOPASSWD: /bin/systemctl status httpd
+    mode: "0440"
+    validate: "visudo -cf %s"
+  tags: [users, sudo]
+
+- name: "Grant dbadmin sudo for MariaDB"
+  ansible.builtin.copy:
+    dest: /etc/sudoers.d/dbadmin
+    content: |
+      dbadmin ALL=(ALL) NOPASSWD: /bin/systemctl restart mariadb
+      dbadmin ALL=(ALL) NOPASSWD: /bin/systemctl status mariadb
+    mode: "0440"
+    validate: "visudo -cf %s"
+  tags: [users, sudo]

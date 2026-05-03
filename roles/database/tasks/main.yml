@@ -1,0 +1,98 @@
+---
+- name: "Install MariaDB packages"
+  ansible.builtin.yum:
+    name: "{{ db_packages }}"
+    state: present
+  tags: [database, packages]
+
+- name: "Enable and start MariaDB"
+  ansible.builtin.service:
+    name: "{{ db_service }}"
+    state: started
+    enabled: true
+  tags: [database, service]
+
+- name: "Set MariaDB root password"
+  community.mysql.mysql_user:
+    name: "{{ db_root_user }}"
+    password: "{{ vault_db_root_password }}"
+    host_all: true
+    state: present
+    login_unix_socket: /var/lib/mysql/mysql.sock
+  no_log: true
+  tags: [database, security]
+
+- name: "Remove anonymous MySQL users"
+  community.mysql.mysql_user:
+    name: ''
+    host_all: true
+    state: absent
+    login_user: "{{ db_root_user }}"
+    login_password: "{{ vault_db_root_password }}"
+  no_log: true
+  tags: [database, security]
+
+- name: "Remove MySQL test database"
+  community.mysql.mysql_db:
+    name: test
+    state: absent
+    login_user: "{{ db_root_user }}"
+    login_password: "{{ vault_db_root_password }}"
+  tags: [database, security]
+
+- name: "Create Savoria application database"
+  community.mysql.mysql_db:
+    name: "{{ db_name }}"
+    state: present
+    encoding: "{{ db_charset }}"
+    collation: "{{ db_collation }}"
+    login_user: "{{ db_root_user }}"
+    login_password: "{{ vault_db_root_password }}"
+  tags: [database, setup]
+
+- name: "Create app DB user"
+  community.mysql.mysql_user:
+    name: "{{ db_app_user }}"
+    password: "{{ vault_db_app_password }}"
+    priv: "{{ db_name }}.*:SELECT,INSERT,UPDATE,DELETE"
+    host: "localhost"
+    state: present
+    login_user: "{{ db_root_user }}"
+    login_password: "{{ vault_db_root_password }}"
+  no_log: true
+  tags: [database, users]
+
+- name: "Deploy MariaDB config template"
+  ansible.builtin.template:
+    src: my.cnf.j2
+    dest: /etc/my.cnf.d/savoria.cnf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: restart_mariadb
+  tags: [database, config]
+
+- name: "Copy database schema to server"
+  ansible.builtin.copy:
+    src: savoria_schema.sql
+    dest: /tmp/savoria_schema.sql
+    mode: "0600"
+  tags: [database, schema]
+
+- name: "Create backup directory"
+  ansible.builtin.file:
+    path: "{{ db_backup_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0750"
+  tags: [database, backup]
+
+- name: "Schedule nightly backup cron"
+  ansible.builtin.cron:
+    name: "Savoria DB Backup"
+    minute: "0"
+    hour: "2"
+    user: root
+    job: "mysqldump -u{{ db_backup_user }} {{ db_name }} > {{ db_backup_dir }}/savoria_$(date +%Y%m%d).sql"
+  tags: [database, backup]

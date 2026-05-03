@@ -1,0 +1,43 @@
+---
+# MASTER PLAYBOOK
+# Full run:   ansible-playbook playbooks/site.yml --ask-vault-pass
+# Tags only:  ansible-playbook playbooks/site.yml --tags "webserver" --ask-vault-pass
+# Dry run:    ansible-playbook playbooks/site.yml --check --ask-vault-pass
+
+- name: "Common Setup on All Servers"
+  hosts: all
+  become: true
+  vars_files:
+    - ../vault/secrets.yml
+    - ../group_vars/all.yml
+  roles:
+    - role: common
+      tags: [common, always]
+    - role: user_management
+      tags: [users]
+
+- name: "Web Server Deployment"
+  hosts: webservers
+  become: true
+  vars_files:
+    - ../vault/secrets.yml
+    - ../group_vars/all.yml
+    - ../group_vars/webservers.yml
+  roles:
+    - role: webserver
+      tags: [webserver, deploy]
+    - role: firewall
+      tags: [firewall]
+
+- name: "Database Server Setup"
+  hosts: dbservers
+  become: true
+  vars_files:
+    - ../vault/secrets.yml
+    - ../group_vars/all.yml
+    - ../group_vars/dbservers.yml
+  roles:
+    - role: database
+      tags: [database, db]
+    - role: firewall
+      tags: [firewall]

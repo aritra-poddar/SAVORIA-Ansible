@@ -1,0 +1,11 @@
+.vault_pass
+vault/.vault_pass
+*.log
+*.retry
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+*.pem
+*.key
+id_rsa

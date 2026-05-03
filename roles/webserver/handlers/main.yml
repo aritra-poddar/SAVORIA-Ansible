@@ -1,0 +1,12 @@
+---
+- name: restart_apache
+  ansible.builtin.service:
+    name: httpd
+    state: restarted
+  listen: restart_apache
+
+- name: reload_apache
+  ansible.builtin.service:
+    name: httpd
+    state: reloaded
+  listen: reload_apache

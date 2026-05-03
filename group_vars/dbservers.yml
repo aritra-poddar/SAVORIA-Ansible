@@ -1,0 +1,21 @@
+db_engine: "mariadb"
+db_service: "mariadb"
+
+db_packages:
+  - mariadb-server
+  - mariadb
+  - python3-PyMySQL
+
+db_name: "savoria_db"
+db_port: 3306
+db_host: "localhost"
+db_charset: "utf8mb4"
+db_collation: "utf8mb4_unicode_ci"
+db_app_user: "savoria_app"
+db_backup_user: "savoria_backup"
+db_root_user: "root"
+db_backup_dir: "/var/backups/savoria"
+db_backup_retention_days: 7
+db_max_connections: 100
+db_innodb_buffer_pool_size: "256M"
+db_query_cache_size: "64M"

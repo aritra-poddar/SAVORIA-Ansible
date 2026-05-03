@@ -1,0 +1,24 @@
+web_server: "apache"
+web_user: "apache"
+web_group: "apache"
+web_root: "/var/www/savoria"
+web_conf_dir: "/etc/httpd/conf.d"
+
+web_packages:
+  - httpd
+  - mod_ssl
+  - php
+  - php-mysqlnd
+  - php-fpm
+  - php-json
+
+ssl_enabled: false
+ssl_cert: "/etc/ssl/certs/savoria.crt"
+ssl_key: "/etc/ssl/private/savoria.key"
+http_port: 80
+https_port: 443
+server_name: "{{ app_domain }}"
+server_admin: "webmaster@savoria.example.com"
+document_root: "{{ web_root }}"
+apache_keep_alive: "On"
+apache_keep_alive_timeout: 5

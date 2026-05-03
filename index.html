@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savoria Fine Dining</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <nav id="navbar">
+    <div class="nav-logo">SAVORIA</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#reservation">Reserve</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-cta" onclick="openSection('reservation')">Book a Table</button>
+    <div class="hamburger" onclick="toggleNav()">&#9776;</div>
+  </nav>
+
+  <section id="home" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <span class="hero-tag">Est. 2024 &middot; Fine Dining</span>
+      <h1>Where Every<br /><em>Dish Tells</em><br />A Story</h1>
+      <p>Handcrafted flavours, seasonal ingredients, and an atmosphere that makes every meal unforgettable.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="openSection('menu')">Explore Menu</button>
+        <button class="btn-outline" onclick="openSection('reservation')">Reserve Tonight</button>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <span class="badge-num">4.9</span>
+      <span class="badge-text">&#9733; Rating<br />2,400+ reviews</span>
+    </div>
+  </section>
+
+  <section class="stats-bar">
+    <div class="stat"><span class="stat-num">12+</span><span class="stat-label">Years of Excellence</span></div>
+    <div class="stat"><span class="stat-num">80+</span><span class="stat-label">Signature Dishes</span></div>
+    <div class="stat"><span class="stat-num">3</span><span class="stat-label">Michelin Stars</span></div>
+    <div class="stat"><span class="stat-num">24K</span><span class="stat-label">Happy Guests</span></div>
+  </section>
+
+  <section id="menu" class="menu-section">
+    <div class="section-header">
+      <span class="section-tag">Our Offerings</span>
+      <h2>Curated <em>Menu</em></h2>
+      <p>Each item is crafted with locally sourced, seasonal ingredients.</p>
+    </div>
+    <div class="menu-filters">
+      <button class="filter-btn active" onclick="filterMenu('all',this)">All</button>
+      <button class="filter-btn" onclick="filterMenu('starters',this)">Starters</button>
+      <button class="filter-btn" onclick="filterMenu('mains',this)">Mains</button>
+      <button class="filter-btn" onclick="filterMenu('desserts',this)">Desserts</button>
+      <button class="filter-btn" onclick="filterMenu('drinks',this)">Drinks</button>
+    </div>
+    <div class="menu-grid" id="menuGrid">
+      <div class="menu-card" data-category="starters">
+        <div class="menu-img" style="background:#c8a96a;">&#127825;</div>
+        <div class="menu-info">
+          <div class="menu-top">
+            <h3>Garden Harvest Salad</h3><span class="price">&#8377;320</span>
+          </div>
+          <p>Seasonal greens, cherry tomatoes, balsamic glaze, toasted pine nuts</p>
+          <div class="menu-footer"><span class="badge veg">VEG</span><button class="add-btn"
+              onclick="addToCart('Garden Harvest Salad',320)">+ Add</button></div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="starters">
+        <div class="menu-img" style="background:#8b6914;">&#127858;</div>
+        <div class="menu-info">
+          <div class="menu-top">
+            <h3>Truffle Mushroom Soup</h3><span class="price">&#8377;480</span>
+          </div>
+          <p>Wild mushroom blend, truffle oil, creme fraiche, sourdough croutons</p>
+          <div class="menu-footer"><span class="badge veg">VEG</span><button class="add-btn"
+              onclick="addToCart('Truffle Mushroom Soup',480)">+ Add</button></div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="starters">
+        <div class="menu-img" style="background:#5a7d5a;">&#129424;</div>
+        <div class="menu-info">
+          <div class="menu-top">
+            <h3>Prawn Tempura</h3><span class="price">&#8377;650</span>
+          </div>
+          <p>Tiger prawns, light batter, wasabi mayo, pickled ginger</p>
+          <div class="menu-footer"><span class="badge nonveg">NON-VEG</span><button class="add-btn"
+              onclick="addToCart('Prawn Tempura',650)">+ Add</button></div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="mains">
+        <div class="menu-img" style="background:#7a3d2a;">&#129385;</div>
+        <div class="menu-info">
+          <div class="menu-top">
+            <h3>Filet Mignon</h3><span class="price">&#8377;1,850</span>
+          </div>
+          <p>200g tenderloin, red wine jus, roasted asparagus, truffle mash</p>
+          <div class="menu-footer"><span class="badge nonveg">NON-VEG</span><button class="add-btn"
+              onclick="addToCart('Filet Mignon',1850)">+ Add</button></div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="mains">
+        <div class="menu-img" style="background:#3d6b4f;">&#127807;</div>
+        <div class="menu-info">
+          <div class="menu-top">
+            <h3>Wild Mushroom Risotto</h3><span class="price">&#8377;920</span>
+          </div>
+          <p>Arborio rice, porcini, parmesan, white wine, fresh thyme</p>
+          <div class="menu-footer"><span class="badge veg">VEG</span><button class="add-btn"
+              onclick="addToCart('Wild Mushroom Risotto',920)">+ Add</button></div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="mains">
+        <div class="menu-img" style="background:#4a6080;">&#127840;</div>
+        <div class="menu-info">
+          <div class="menu-top">
+            <h3>Sea Bass en Papillote</h3><span class="price">&#8377;1,450</span>
+          </div>
+          <p>Whole sea bass, lemon herb butter, fennel, cherry tomatoes</p>
+          <div class="menu-footer"><span class="badge nonveg">NON-VEG</span><button class="add-btn"
+              onclick="addToCart('Sea Bass en Papillote',1450)">+ Add</button></div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="desserts">
+        <div class="menu-img" style="background:#6b3a5a;">&#127854;</div>
+        <div class="menu-info">
+          <div class="menu-top">
+            <h3>Creme Brulee</h3><span class="price">&#8377;420</span>
+          </div>
+          <p>Classic vanilla custard, caramelized sugar crust, berry coulis</p>
+          <div class="menu-footer"><span class="badge veg">VEG</span><button class="add-btn"
+              onclick="addToCart('Creme Brulee',420)">+ Add</button></div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="desserts">
+        <div class="menu-img" style="background:#3a2f1e;">&#127851;</div>
+        <div class="menu-info">
+          <div class="menu-top">
+            <h3>Chocolate Fondant</h3><span class="price">&#8377;520</span>
+          </div>
+          <p>Warm dark chocolate cake, liquid centre, vanilla ice cream</p>
+          <div class="menu-footer"><span class="badge veg">VEG</span><button class="add-btn"
+              onclick="addToCart('Chocolate Fondant',520)">+ Add</button></div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="drinks">
+        <div class="menu-img" style="background:#7a4a2a;">&#9749;</div>
+        <div class="menu-info">
+          <div class="menu-top">
+            <h3>Specialty Coffee</h3><span class="price">&#8377;280</span>
+          </div>
+          <p>Single-origin espresso, oat milk, seasonal syrups</p>
+          <div class="menu-footer"><span class="badge veg">VEG</span><button class="add-btn"
+              onclick="addToCart('Specialty Coffee',280)">+ Add</button></div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="drinks">
+        <div class="menu-img" style="background:#2a5a3a;">&#127865;</div>
+        <div class="menu-info">
+          <div class="menu-top">
+            <h3>Signature Mocktail</h3><span class="price">&#8377;350</span>
+          </div>
+          <p>Seasonal fruits, herbs, sparkling water, house-made syrups</p>
+          <div class="menu-footer"><span class="badge veg">VEG</span><button class="add-btn"
+              onclick="addToCart('Signature Mocktail',350)">+ Add</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="cartPanel" class="cart-panel hidden">
+    <div class="cart-header">
+      <h3>Your Order</h3>
+      <button onclick="toggleCart()">&#10005;</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: <strong id="cartTotal">&#8377;0</strong></div>
+      <button class="btn-primary" onclick="placeOrder()">Place Order</button>
+    </div>
+  </div>
+  <button class="cart-fab" onclick="toggleCart()">&#128722; <span id="cartCount">0</span></button>
+
+  <section id="reservation" class="reservation-section">
+    <div class="reservation-content">
+      <div class="reservation-text">
+        <span class="section-tag">Reserve Your Spot</span>
+        <h2>Book a <em>Table</em></h2>
+        <p>Secure your dining experience. We recommend reserving at least 48 hours in advance for weekends.</p>
+        <div class="res-features">
+          <div class="res-feature">&#128336; Open 12pm - 11pm Daily</div>
+          <div class="res-feature">&#127863; Curated Wine Pairings</div>
+          <div class="res-feature">&#127874; Special Occasion Setup</div>
+        </div>
+      </div>
+      <form class="reservation-form" id="reservationForm" onsubmit="handleReservation(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="resName" placeholder="John Doe" required />
+          </div>
+          <div class="form-group">
+            <label>Phone *</label>
+            <input type="tel" id="resPhone" placeholder="+91 98765 43210" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date *</label>
+            <input type="date" id="resDate" required />
+          </div>
+          <div class="form-group">
+            <label>Time *</label>
+            <select id="resTime" required>
+              <option value="">Select time</option>
+              <option>12:00 PM</option>
+              <option>1:00 PM</option>
+              <option>7:00 PM</option>
+              <option>7:30 PM</option>
+              <option>8:00 PM</option>
+              <option>8:30 PM</option>
+              <option>9:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Guests *</label>
+            <select id="resGuests" required>
+              <option value="">Guests</option>
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5</option>
+              <option>6</option>
+              <option>8+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Occasion</label>
+            <select id="resOccasion">
+              <option value="">Select occasion</option>
+              <option>Birthday</option>
+              <option>Anniversary</option>
+              <option>Business Dinner</option>
+              <option>Date Night</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>Special Requests</label>
+          <textarea id="resRequests" placeholder="Dietary restrictions, seating preferences..." rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn-primary full-width">Confirm Reservation</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="successModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-icon">&#10003;</div>
+      <h3 id="modalTitle">Confirmed!</h3>
+      <p id="modalMsg">We look forward to seeing you!</p>
+      <button class="btn-primary" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <section id="about" class="about-section">
+    <div class="about-img-wrap">
+      <div class="about-img-placeholder">
+        <span>&#127869;</span>
+        <p>Est. 2012</p>
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="section-tag">Our Story</span>
+      <h2>Passion on <em>Every Plate</em></h2>
+      <p>Savoria was born from a simple belief that exceptional food is an act of love. Our award-winning chefs source
+        ingredients from local farms, sustainable fisheries, and artisan producers.</p>
+      <p>Every dish respects classical techniques while embracing bold, modern creativity.</p>
+      <div class="chef-card">
+        <div class="chef-avatar">&#128104;&#8205;&#127859;</div>
+        <div>
+          <strong>Chef Arjun Mehta</strong>
+          <span>Head Chef &middot; 15 years experience</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <div class="section-header light">
+      <span class="section-tag">Find Us</span>
+      <h2>Visit <em>Savoria</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon">&#128205;</div>
+        <h4>Location</h4>
+        <p>42 Marina Promenade<br />Chennai, Tamil Nadu 600001</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">&#128336;</div>
+        <h4>Hours</h4>
+        <p>Mon-Thu: 12pm - 10pm<br />Fri-Sun: 12pm - 11pm</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">&#128222;</div>
+        <h4>Contact</h4>
+        <p>+91 44 2345 6789<br />hello@savoria.in</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">&#128663;</div>
+        <h4>Parking</h4>
+        <p>Complimentary valet<br />Available 6pm onwards</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-brand">SAVORIA</div>
+    <p>2024 Savoria Fine Dining. All rights reserved.</p>
+    <p style="font-size:0.75rem;opacity:0.5;margin-top:0.5rem;">Automated with Ansible - DevOps Student Project</p>
+  </footer>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js"></script>
+</body>
+
+</html>
